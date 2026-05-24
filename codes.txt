@@ -1,0 +1,46 @@
+StudyHub - Terminal Komutlari (Windows PowerShell)
+
+Not: Tum komutlari proje kok dizininden (StudyHab) calistirdigin varsayilir.
+
+1) Backend kurulum
+- cd .\backend
+- npm install
+- Copy-Item .\.env.example .\.env
+- notepad .\.env
+
+2) Backend calistirma
+- npm run dev
+- npm start
+
+3) Frontend kurulum
+- cd ..\frontend
+- npm install
+- Copy-Item .\.env.example .\.env
+- notepad .\.env
+
+4) Frontend calistirma
+- npm start
+- npm run build
+
+5) Sunucuyu durdurma
+- Ctrl + C
+
+6) Git (opsiyonel)
+- git status
+- git add .
+- git commit -m "mesaj"
+- git push
+
+7) MongoDB Atlas baglanma ve sorgular (VS Code terminal)
+- mongosh --version
+- not: MONGO_URI degerini backend\.env dosyasindan kopyala (sifreyi paylasma)
+- mongosh "<MONGO_URI>?retryWrites=true&w=majority"
+- show dbs
+- use StudyHub
+- show collections
+- db.users.find().limit(5)
+- db.notes.find({ user: ObjectId("<userId>") }).limit(5)
+- db.notes.insertOne({ title: "Test", content: "Deneme", createdAt: new Date() })
+- db.notes.updateOne({ title: "Test" }, { $set: { title: "Test2" } })
+- db.notes.deleteOne({ title: "Test2" })
+- exit
